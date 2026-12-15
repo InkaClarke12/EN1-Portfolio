@@ -156,6 +156,11 @@ body {
     border-radius: calc(var(--radius) - 4px);
 }
 
+.project-img-full {
+    object-fit: contain;
+    background-color: #fff;
+}
+
 .thumbnail-crop {
     display: block;
     width: 100%;

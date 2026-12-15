@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Project 15: Magic Orchestra</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./project.css?v=2">
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="./index.html" class="active">Home</a>
+        </nav>
+    </header>
+
+    <div class="proj-container">
+
+        <h1 class="proj-header">Project Portfolio</h1>
+
+        <div class="proj-img-container">
+            <img src="./images/wavely.png" alt="Concept illustration of Wavely with two children, a magic wand, animated characters, and four percussion pads">
+        </div>
+
+        <h2 class="proj-header">Project 15: Magic Orchestra</h2>
+
+        <div class="proj-desc">
+            <p>For our final project, our group created an interactive music display called Magic Orchestra. A child could move the wand to change the harmony while another child played the percussion pads. I drew the website characters and also helped build and test the physical parts of the project.</p>
+            <p>Before our physical testing, we used an actual wooden dowel as the wand and tracked it with a webcam. The dowel was difficult for the webcam to detect reliably, especially while it moved, so this approach did not work as well as we needed. We replaced that method with the gyroscope in a LEGO SPIKE hub, which gave the wand a more reliable way to communicate its movement to the website.</p>
+            <p>The final setup uses the wand hub and physical controls with USB communication. The finished program is available on <a href="https://mcoe2.github.io/Wavely/" target="_blank" rel="noopener">the Magic Orchestra website</a>, and our group’s source code is in <a href="https://github.com/mcoe2/Wavely" target="_blank" rel="noopener">the Wavely GitHub repository</a>.</p>
+        </div>
+
+        <h3>Project pitch</h3>
+        <div class="proj-desc">
+            <p>Our original project proposal explains the early concept for the musical installation and the physical and digital parts we planned to combine.</p>
+            <p><a href="./images/project15-project-pitch.pdf" target="_blank" rel="noopener">Open the full Project 15 pitch (PDF)</a></p>
+        </div>
+
+        <h3>How the experience works</h3>
+        <div class="proj-desc">
+            <p>The website opens on a stage with several hand-drawn characters, each connected to a different part of the music. Moving the wand from lower to higher positions makes the lead brighter. Quick movement changes the harmony more noticeably, while holding the wand still makes the sound fade.</p>
+            <p>The snare, gong, bass drum, and triangle each have their own percussion pad. We also added a drum-loop feature that records the timing of four beats and plays the recording back during the session.</p>
+        </div>
+
+        <h3>Website character artwork</h3>
+        <div class="project-photo">
+            <img src="./images/project15-characters.jpeg" alt="Hand-drawn cat and bird characters for the website">
+        </div>
+        <div class="project-photo">
+            <img src="./images/project15-characters-band.jpeg" alt="Hand-drawn cat, bird, and chick musicians for the website">
+        </div>
+        <div class="proj-desc">
+            <p>I drew the characters that appear on the website. They helped turn the musical controls into a visual stage and gave the instruments a clearer role in the experience.</p>
+            <p>The drawings needed to be simple enough to read while the website was in motion, but different enough that each character could represent a separate sound. I used the character art inside the interface so the children could connect what they saw with the part of the music they were controlling.</p>
+        </div>
+
+        <h3>3D-printed wand holder</h3>
+        <div class="project-photo">
+            <img src="./images/project15-yellow-wand-platform.jpeg" alt="Yellow 3D-printed stand designed to hold the wand and LEGO hub">
+        </div>
+        <div class="proj-desc">
+            <p>This yellow 3D-printed part was designed as a holder for the child’s wand. It also supports and protects the LEGO SPIKE hub and gyroscope hardware that measure the wand’s pitch and roll.</p>
+            <p>The holder had to keep the hub secure while still allowing the child to hold and move the wand naturally. We also had to consider where the controller would sit so the hand movement could be detected by the sensor instead of being blocked or restricted.</p>
+        </div>
+
+        <h3>3D-printed percussion board</h3>
+        <div class="project-photo">
+            <img src="./images/project15-drum-board.jpeg" alt="Red and blue 3D-printed percussion board with four circular instrument pads">
+        </div>
+        <div class="proj-desc">
+            <p>The red-and-blue percussion board was 3D printed to hold four circular pads shaped for the snare, drum, triangle, and gong. Separate colors and raised instrument icons made the controls easier to recognize.</p>
+            <p>We divided the board into four controls so that more than one child could participate without all of the sounds being placed together. The shapes, labels, and colors were used to help children find a pad and know which instrument it was associated with.</p>
+        </div>
+
+        <h3>How the installation works</h3>
+        <div class="proj-desc">
+            <p>The default music is called “Miniature Orchestra.” It uses C-major harmony at 100 BPM and a C-major pentatonic range from C4 to C6. Wand height selects the note and brightness, while the speed of movement makes the expression change.</p>
+            <p>The wand hub sends pitch and roll measurements to the website over USB every 25 milliseconds. The gong hub can also receive a command and use motors on ports B and D to move a physical gong striker.</p>
+        </div>
+
+        <h3>Hardware and input</h3>
+        <div class="proj-desc">
+            <ul>
+                <li><strong>Wand hub:</strong> Streams pitch and roll measurements from the motion sensor.</li>
+                <li><strong>Gong hub:</strong> Uses motors on ports B and D to operate the physical gong.</li>
+                <li><strong>Percussion controls:</strong> Wired pads or keyboard keys 1–4 trigger the snare, gong, bass drum, and triangle.</li>
+                <li><strong>Computer:</strong> The Vite React application receives input, produces audio, and updates the stage animation.</li>
+            </ul>
+        </div>
+
+        <h3>Wand hub program</h3>
+        <details>
+            <summary>View the wand hub code</summary>
+            <div class="proj-code">
+                <pre><code>print("WAVELY READY wand")
+while True:
+    _, pitch, roll = motion_sensor.tilt_angles()
+    print("WAVELY TILT", pitch, roll)
+    await runloop.sleep_ms(25)</code></pre>
+            </div>
+        </details>
+
+        <h3>Gong hub program</h3>
+        <details>
+            <summary>View the gong motor code</summary>
+            <div class="proj-code">
+                <pre><code>async def strike_gong():
+    await motor.run_to_relative_position(port.B, 180, 360)
+    await runloop.sleep_ms(300)
+    await motor.run_to_relative_position(port.D, -90, 360)
+    await runloop.sleep_ms(100)
+    await motor.run_to_relative_position(port.D, 90, 360)
+    await runloop.sleep_ms(500)
+    await motor.run_to_relative_position(port.B, 0, 360)
+    await motor.run_to_relative_position(port.D, 0, 360)</code></pre>
+            </div>
+        </details>
+
+        <h3>Design and testing</h3>
+        <div class="proj-desc">
+            <p>After a first round of testing with Elliott Pearson students near Tufts, we learned that the strongest ideas needed stronger visual and sound feedback. The students suggested making each button affect the avatar more clearly and making the difference between sounds more noticeable.</p>
+            <p>They also recommended replacing the webcam tracking with the gyroscope, adding one more visual element such as the gong, and giving the buttons more music and stronger character animations. Based on their ideas, we are considering themes such as Kitty Candyland, bees on honeycomb trampolines, a fairy land, and a shark setting.</p>
+            <p>We will continue testing for pad stability, wand weight, cable placement, sound volume, and whether children can understand the connection between moving the wand, hearing the music, and seeing the characters respond.</p>
+        </div>
+
+        <h3>Changes suggested by first-round testing</h3>
+        <div class="proj-desc">
+            <ul>
+                <li>Make the button effects more pronounced by moving the avatar more and making each sound more distinct.</li>
+                <li>Add another visual element, such as a gong, to strengthen the stage.</li>
+                <li>Try the gyroscope instead of webcam-based tracking.</li>
+                <li>Add more music and stronger image-and-sound effects to the buttons.</li>
+                <li>Explore themed worlds, including Kitty Candyland, bees and honeycomb trampolines, fairy land, or a shark setting.</li>
+            </ul>
+        </div>
+
+        <h3>Project videos</h3>
+        <div class="proj-video-container">
+            <video controls playsinline preload="metadata" aria-label="Magic Orchestra project demonstration 1">
+                <source src="./images/project15-demo1.mp4" type="video/mp4">
+                <source src="./images/project15-demo1.mov" type="video/quicktime">
+            </video>
+        </div>
+        <div class="proj-video-container">
+            <video controls playsinline preload="metadata" aria-label="Magic Orchestra project demonstration 2">
+                <source src="./images/project15-demo2.mp4" type="video/mp4">
+                <source src="./images/project15-demo2.mov" type="video/quicktime">
+            </video>
+        </div>
+
+    </div>
+
+</body>
+</html>
