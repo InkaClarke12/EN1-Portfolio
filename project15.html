@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Project 15: Magic Orchestra</title>
+    <title>Project 15: Wavely (Magic Orchestra)</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./project.css?v=2">
@@ -19,15 +19,15 @@
         <h1 class="proj-header">Project Portfolio</h1>
 
         <div class="proj-img-container">
-            <img src="./images/wavely.png" alt="Concept illustration of Wavely with two children, a magic wand, animated characters, and four percussion pads">
+            <img src="./images/wavely-reference.jpg" alt="The Wavely browser stage with cartoon musicians and a signal monitor panel">
         </div>
 
-        <h2 class="proj-header">Project 15: Magic Orchestra</h2>
+        <h2 class="proj-header">Project 15: Wavely (Magic Orchestra)</h2>
 
         <div class="proj-desc">
-            <p>For our final project, our group created an interactive music display called Magic Orchestra. A child could move the wand to change the harmony while another child played the percussion pads. I drew the website characters and also helped build and test the physical parts of the project.</p>
-            <p>Before our physical testing, we used an actual wooden dowel as the wand and tracked it with a webcam. The dowel was difficult for the webcam to detect reliably, especially while it moved, so this approach did not work as well as we needed. We replaced that method with the gyroscope in a LEGO SPIKE hub, which gave the wand a more reliable way to communicate its movement to the website.</p>
-            <p>The final setup uses the wand hub and physical controls with USB communication. The finished program is available on <a href="https://mcoe2.github.io/Wavely/" target="_blank" rel="noopener">the Magic Orchestra website</a>, and our group’s source code is in <a href="https://github.com/mcoe2/Wavely" target="_blank" rel="noopener">the Wavely GitHub repository</a>.</p>
+            <p>For our final project, our group created Wavely, an interactive musical installation called Magic Orchestra inside the app. It is designed for two children to play together: one moves a wand to shape the melody while the other plays a set of percussion pads. I drew the website characters and also helped build and test the physical parts of the project.</p>
+            <p>We first tested a wooden dowel tracked by a webcam. Because the tip was difficult to follow while it moved, we replaced this approach with a LEGO SPIKE Prime hub and its gyroscope. The hub sends pitch and roll measurements to the computer over USB about 40 times each second.</p>
+            <p>The finished application is available on <a href="https://mcoe2.github.io/Wavely/" target="_blank" rel="noopener">the Wavely website</a>, with the group’s source code in <a href="https://github.com/mcoe2/Wavely" target="_blank" rel="noopener">the Wavely GitHub repository</a>. The experience uses no scores or losing screens, so children can explore how movement changes sound and animation.</p>
         </div>
 
         <h3>Project pitch</h3>
@@ -38,8 +38,9 @@
 
         <h3>How the experience works</h3>
         <div class="proj-desc">
-            <p>The website opens on a stage with several hand-drawn characters, each connected to a different part of the music. Moving the wand from lower to higher positions makes the lead brighter. Quick movement changes the harmony more noticeably, while holding the wand still makes the sound fade.</p>
-            <p>The snare, gong, bass drum, and triangle each have their own percussion pad. We also added a drum-loop feature that records the timing of four beats and plays the recording back during the session.</p>
+            <p>The website opens on a stage with four animated characters. Moving the wand from lower to higher positions selects notes in a C-major pentatonic scale, so the melody remains pleasant. Faster movement adds energy, a change in direction adds accents, and holding still makes the music fade.</p>
+            <p>The four percussion controls trigger a bass drum, snare, triangle, and gong. The app also has a drum-loop feature that records four beats at 100 BPM, along with play-along and copy-me games.</p>
+            <p>Players can choose Starlight Parade, Pop, Heavy Metal, Jazz, Soft Rock, or Acoustic Hills. Acoustic Hills uses sampled violin or pipe-organ sounds over a fingerpicked band.</p>
         </div>
 
         <h3>Website character artwork</h3>
@@ -74,8 +75,9 @@
 
         <h3>How the installation works</h3>
         <div class="proj-desc">
-            <p>The default music is called “Miniature Orchestra.” It uses C-major harmony at 100 BPM and a C-major pentatonic range from C4 to C6. Wand height selects the note and brightness, while the speed of movement makes the expression change.</p>
-            <p>The wand hub sends pitch and roll measurements to the website over USB every 25 milliseconds. The gong hub can also receive a command and use motors on ports B and D to move a physical gong striker.</p>
+            <p>The default music is “Miniature Orchestra.” It uses C-major harmony at 100 BPM and moves through C, Am7, Cadd9/G, and Am7. Wand height selects notes from C4 to C6, while movement speed and direction affect the expression.</p>
+            <p>The wand hub sends pitch and roll measurements to the website over USB every 25 milliseconds. The gong hub receives gong commands and uses motors on ports B and D to operate the physical gong striker.</p>
+            <p>If the LEGO wand is unavailable, the browser can track the colored tip of a wand or a finger through a webcam. The mouse can also control the same stage interactions.</p>
         </div>
 
         <h3>Hardware and input</h3>
@@ -83,9 +85,15 @@
             <ul>
                 <li><strong>Wand hub:</strong> Streams pitch and roll measurements from the motion sensor.</li>
                 <li><strong>Gong hub:</strong> Uses motors on ports B and D to operate the physical gong.</li>
-                <li><strong>Percussion controls:</strong> Wired pads or keyboard keys 1–4 trigger the snare, gong, bass drum, and triangle.</li>
-                <li><strong>Computer:</strong> The Vite React application receives input, produces audio, and updates the stage animation.</li>
+                <li><strong>Percussion controls:</strong> A 3D-printed cover hides a keyboard beneath four large, colored buttons. Hinged flaps and pegs turn each hit into a key press for the bass drum, snare, triangle, or gong.</li>
+                <li><strong>Ballerina:</strong> A small figure sits on a motor attached to the gong hub. Wand movement controls how fast it spins.</li>
+                <li><strong>Computer:</strong> A React, TypeScript, and Vite application receives input, produces sound with Tone.js, and updates the HTML canvas stage.</li>
             </ul>
+        </div>
+
+        <h3>Software structure</h3>
+        <div class="proj-desc">
+            <p>The application divides tracking, percussion, audio, and visuals into separate parts. They communicate through typed messages on one shared message bus instead of calling each other directly. This structure let the group build and test components independently and combine them one at a time. The tracking, percussion, and audio components include automated tests.</p>
         </div>
 
         <h3>Wand hub program</h3>
@@ -120,7 +128,8 @@ while True:
         <div class="proj-desc">
             <p>After a first round of testing with Elliott Pearson students near Tufts, we learned that the strongest ideas needed stronger visual and sound feedback. The students suggested making each button affect the avatar more clearly and making the difference between sounds more noticeable.</p>
             <p>They also recommended replacing the webcam tracking with the gyroscope, adding one more visual element such as the gong, and giving the buttons more music and stronger character animations. Based on their ideas, we are considering themes such as Kitty Candyland, bees on honeycomb trampolines, a fairy land, and a shark setting.</p>
-            <p>We will continue testing for pad stability, wand weight, cable placement, sound volume, and whether children can understand the connection between moving the wand, hearing the music, and seeing the characters respond.</p>
+            <p>Future testing should include the real wand tip under classroom lighting, with different clothing and background objects; speaker volume and delay at kid height; and how quickly children learn to connect wand and drum movement with the stage response.</p>
+            <p>We also need to check pad stability, wand weight, cable placement, and whether each drum sound remains easy to identify. The goal is for the controls to feel intuitive without instructions.</p>
         </div>
 
         <h3>Changes suggested by first-round testing</h3>
@@ -135,6 +144,16 @@ while True:
         </div>
 
         <h3>Project videos</h3>
+        <div class="proj-video-container">
+            <video controls playsinline preload="metadata" poster="./images/wavely-reference1.jpg" aria-label="Wavely demonstration setup with the stage, gong, drum buttons, and wand">
+                <source src="./images/wavely-reference1.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="proj-video-container">
+            <video controls playsinline preload="metadata" poster="./images/wavely-reference2.jpg" aria-label="A player holding the Wavely wand and hitting the drum buttons">
+                <source src="./images/wavely-reference2.mp4" type="video/mp4">
+            </video>
+        </div>
         <div class="proj-video-container">
             <video controls playsinline preload="metadata" aria-label="Magic Orchestra project demonstration 1">
                 <source src="./images/project15-demo1.mp4" type="video/mp4">
